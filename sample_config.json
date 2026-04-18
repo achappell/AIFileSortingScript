@@ -1,0 +1,15 @@
+{
+  "api_key_env_var": "GEMINI_API_KEY",
+  "log_file": "~/.local/share/ai-file-sorter/history.csv",
+  "watch_folders": [
+    {
+      "path": "~/Downloads/AIWatcher",
+      "rules": "Categorize files: 'Images' for jpg/png, 'Docs' for pdf/docx, 'Other' for anything else.",
+      "destinations": {
+        "Images": "~/Downloads/AIWatcher/Pictures",
+        "Docs": "~/Downloads/AIWatcher/Documents",
+        "Other": "~/Downloads/AIWatcher/Misc"
+      }
+    }
+  ]
+}

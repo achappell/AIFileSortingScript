@@ -1,6 +1,7 @@
 import Foundation
 import OSLog
 
+@MainActor
 class Logger {
     static let shared = Logger()
     private let logger = os.Logger(subsystem: "com.user.aifilesorter", category: "daemon")
@@ -35,14 +36,18 @@ struct AIFileSortingScript {
             let pathsToWatch = config.watchFolders.map { $0.path }
             
             let monitor = FileMonitor(paths: pathsToWatch) { url in
-                sorter.handleNewFile(at: url)
+                Task {
+                    await sorter.handleNewFile(at: url)
+                }
             }
             
             monitor.start()
             Logger.shared.info("File monitor started on paths: \(pathsToWatch)")
             
-            // Run the current run loop to keep the process alive and handle FSEvents callbacks
-            RunLoop.current.run()
+            // Keep the process running in a way that's compatible with async/await
+            while true {
+                try? await Task.sleep(nanoseconds: 1_000_000_000 * 3600) // Sleep for 1 hour
+            }
         } catch {
             Logger.shared.error("Failed to load config from \(configPath): \(error)")
             Logger.shared.info("Please create a valid config.json at \(configPath)")

@@ -9,11 +9,13 @@ struct WatchFolder: Codable {
 struct Config: Codable {
     let apiKeyEnvVar: String
     let logFile: String
+    let model: String?
     let watchFolders: [WatchFolder]
 
     enum CodingKeys: String, CodingKey {
         case apiKeyEnvVar = "api_key_env_var"
         case logFile = "log_file"
+        case model
         case watchFolders = "watch_folders"
     }
 }

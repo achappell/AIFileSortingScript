@@ -1,14 +1,16 @@
 {
   "api_key_env_var": "GEMINI_API_KEY",
+  "model": "gemini-flash-latest",
   "log_file": "~/.local/share/ai-file-sorter/history.csv",
   "watch_folders": [
     {
-      "path": "~/Downloads/AIWatcher",
-      "rules": "Categorize files: 'Images' for jpg/png, 'Docs' for pdf/docx, 'Other' for anything else.",
+      "path": "~/Downloads/Inbox",
+      "rules": "Analyze the file/folder name. 1. Categorize it: 'Toys_Characters', 'Tools', 'Household', or 'Storage'. 2. Identify the Collection (e.g., 'Pokemon', 'Disney'). 3. Identify the Specific Project name (e.g., 'Pikachu', 'Mickey'). 4. Return the path as 'Category/Collection/Project'. For single parts, you can return just 'Category/ProjectName'. Return ONLY the path string.",
       "destinations": {
-        "Images": "~/Downloads/AIWatcher/Pictures",
-        "Docs": "~/Downloads/AIWatcher/Documents",
-        "Other": "~/Downloads/AIWatcher/Misc"
+        "Toys_Characters": "~/Documents/Toys_Characters",
+        "Tools": "~/Documents/Tools",
+        "Household": "~/Documents/Household",
+        "Storage": "~/Documents/Storage"
       }
     }
   ]

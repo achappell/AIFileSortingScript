@@ -1,1 +1,4 @@
 .build/\n.DS_Store\n.swiftpm/\nPackages/\n
+/.build
+/.DS_Store
+/AIFileSorting/.DS_Store

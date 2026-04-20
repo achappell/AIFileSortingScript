@@ -1,0 +1,41 @@
+name: AI File Sorter CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  daemon:
+    name: Build & Test Daemon
+    runs-on: macos-14
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.0"
+
+      - name: Build Daemon
+        run: swift build -c release
+
+      - name: Run Daemon Tests
+        run: swift test
+
+  visualizer:
+    name: Build & Test Visualizer
+    runs-on: macos-14
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build & Test Visualizer App
+        run: |
+          xcodebuild -project AIFileSorting/AIFileSorting.xcodeproj \
+                     -scheme AIFileSorting \
+                     -configuration Debug \
+                     -destination 'platform=macOS' \
+                     test | xcpretty
